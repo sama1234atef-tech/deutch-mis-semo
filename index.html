@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deutsch mit Sama</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, black, red, yellow);
+      color: white;
+      text-align: center;
+    }
+    header {
+      padding: 15px;
+      font-size: 1.8em;
+      font-weight: bold;
+      background: rgba(0,0,0,0.7);
+    }
+    main {
+      padding: 20px;
+    }
+    .card {
+      background: rgba(0, 0, 0, 0.75);
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 700px;
+    }
+    h2, h3 { margin-top: 0; }
+    button {
+      background: yellow;
+      color: black;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: red;
+      color: white;
+    }
+    #points {
+      font-size: 1.2em;
+      margin: 15px;
+      font-weight: bold;
+    }
+    .hidden { display: none; }
+    .motivation {
+      font-size: 1.2em;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header>🇩🇪 Deutsch mit Sama 🇩🇪</header>
+  <div id="points">Punkte: 0</div>
+  <main>
+    <!-- Pages -->
+    <div class="card" id="page1">
+      <h2>Willkommen! 👋</h2>
+      <p>Hier lernst du Deutsch einfach und schnell.</p>
+      <button onclick="nextPage()">Start</button>
+    </div>
+
+    <div class="card hidden" id="page2">
+      <h2>Vokabeln: Begrüßungen</h2>
+      <p>Hallo = مرحباً</p>
+      <p>Danke = شكراً</p>
+      <p>Tschüss = مع السلامة</p>
+      <button onclick="nextPage()">Next ➡️</button>
+    </div>
+
+    <div class="card hidden" id="page3">
+      <h2>Grammatik: Verb "sein" (to be)</h2>
+      <p>Ich bin = أنا أكون</p>
+      <p>Du bist = أنت تكون</p>
+      <p>Er ist = هو يكون</p>
+      <button onclick="nextPage()">Next ➡️</button>
+    </div>
+
+    <div class="card hidden" id="page4">
+      <h2>Quiz 1</h2>
+      <p>Was bedeutet "Danke"?</p>
+      <label><input type="radio" name="q1" value="شكراً"> شكراً</label><br>
+      <label><input type="radio" name="q1" value="مرحباً"> مرحباً</label><br>
+      <label><input type="radio" name="q1" value="مع السلامة"> مع السلامة</label><br>
+      <button onclick="checkAnswer('q1','شكراً')">Submit</button>
+      <p class="motivation" id="motivation1"></p>
+      <button onclick="nextPage()">Next ➡️</button>
+    </div>
+
+    <div class="card hidden" id="page5">
+      <h2>Quiz 2</h2>
+      <p>Was bedeutet "Brot"?</p>
+      <label><input type="radio" name="q2" value="عيش"> عيش</label><br>
+      <label><input type="radio" name="q2" value="مياه"> مياه</label><br>
+      <label><input type="radio" name="q2" value="مرحباً"> مرحباً</label><br>
+      <button onclick="checkAnswer('q2','عيش')">Submit</button>
+      <p class="motivation" id="motivation2"></p>
+      <button onclick="nextPage()">Next ➡️</button>
+    </div>
+
+    <div class="card hidden" id="page6">
+      <h2>🎉 Glückwunsch! 🎉</h2>
+      <p>Du hast den Kurs abgeschlossen.</p>
+      <p id="finalScore"></p>
+    </div>
+  </main>
+
+  <script>
+    let currentPage = 1;
+    let points = 0;
+
+    function nextPage() {
+      document.getElementById("page" + currentPage).classList.add("hidden");
+      currentPage++;
+      document.getElementById("page" + currentPage).classList.remove("hidden");
+      if (currentPage === 6) {
+        document.getElementById("finalScore").innerText = "Deine Punkte: " + points;
+      }
+    }
+
+    function checkAnswer(question, correct) {
+      const selected = document.querySelector(`input[name="${question}"]:checked`);
+      if (!selected) return;
+      const answer = selected.value;
+      let motivation = "";
+      if (answer === correct) {
+        points++;
+        motivation = "Bravo 👏 إجابة صحيحة!";
+      } else {
+        motivation = "مش مشكلة 💪 جربي تاني.";
+      }
+      document.getElementById("points").innerText = "Punkte: " + points;
+      document.getElementById("motivation" + (question === "q1" ? "1" : "2")).innerText = motivation;
+    }
+  </script>
+</body>
+</html>
